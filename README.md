@@ -30,6 +30,37 @@ Backing APIs: `/api/ingest` (fleet telemetry in), `/api/commands` (command queue
 
 ---
 
+## Deploy to Vercel
+
+The app is deploy-ready and **renders in demo mode with zero configuration**, so you can ship it
+first and wire the backend after.
+
+**One-click (recommended):** [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/trash100k/clermes-command)
+→ or in the Vercel dashboard, **Add New → Project → import `trash100k/clermes-command`** (Next.js is
+auto-detected; no build config needed).
+
+**CLI:**
+```bash
+npm i -g vercel
+vercel login
+vercel --prod           # from the repo root
+```
+
+**Then flip it to live** by adding these env vars in Vercel → Project → Settings → Environment
+Variables (Supabase project `bzpxudpmksnawmaanxal` is already provisioned + seeded):
+```
+NEXT_PUBLIC_SUPABASE_URL       = https://bzpxudpmksnawmaanxal.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY  = <publishable/anon key from Supabase → Project Settings → API>
+SUPABASE_SERVICE_ROLE_KEY      = <service role key>   # recommended for RLS-safe writes
+CLERMES_INGEST_TOKEN           = <any long random string>
+ANTHROPIC_API_KEY              = <optional — enables AI dictation cleanup>
+```
+Redeploy and the same UI switches from the simulated dataset to your real, realtime Supabase data.
+
+> Note: this build was verified locally (clean `next build`, all 18 routes 200, DB-level anon
+> read/write confirmed on the live Supabase project). The final `vercel deploy` needs your Vercel
+> login — it can't be run from an automated session without your token.
+
 ## Quickstart
 
 ```bash
